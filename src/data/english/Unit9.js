@@ -203,7 +203,7 @@ const Unit9 = {
     {
       question: "[Will]  I think it _______________ rain this afternoon. Take an umbrella.",
       choices: ["A. is going to rain", "B. will", "C. will rain", "D. rains"],
-      answer: "C. will rain",
+      answer: "B. will",
       explanation: "เป็นการคาดเดาเหตุการณ์ในอนาคต (มีคำว่า I think) ใช้ will ตามด้วย V.1 (rain)"
     }
   ],
