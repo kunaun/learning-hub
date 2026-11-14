@@ -61,20 +61,6 @@ export default function Home() {
       <section className="section-block">
         <div className="section-title">🎓 GRADE LEVEL</div>
 
-        
-            onClick={() => subject.available && navigate(subject.path) }
-            disabled={!subject.available}
-            className={`w-full rounded-xl py-3 font-semibold transition ${
-              subject.available
-                ? "bg-blue-600 text-white hover:bg-blue-700"
-                : "cursor-not-allowed bg-slate-300 text-slate-600"
-            }`}
-            {subject.available ? "Start Learning" : "Coming Soon"}
-          <span style={{ display: 'block', fontSize: 12, fontWeight: 500, opacity: .9 }}>
-            Quick practice by subject
-          </span>
-        </button>
-
         <div className="grade-group-grid">
           {gradeGroups.map((group) => (
             <article className="grade-group-card" key={group.id}>
@@ -95,16 +81,24 @@ export default function Home() {
             </article>
           ))}
         </div>
+
         <div className="mt-10 text-center">
-  <button
-    onClick={() => navigate("/fast-tutor")}
-    className="rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-10 py-4 text-xl font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
-  >
-    ⚡ Fast Tutor
-  <p className="mt-2 text-slate-500">
-    ทดสอบความรู้แบบรวดเร็ว 5 วิชา
-  </p>
-    </main>
+          <button
+            onClick={() => navigate("/fast-tutor")}
+            className="rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-10 py-4 text-xl font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+          >
+            ⚡ Fast Tutor
+          </button>
+          <p className="mt-2 text-slate-500">
+            ทดสอบความรู้แบบรวดเร็ว 5 วิชา
+          </p>
+          <button
+            onClick={() => navigate("/history")}
+            className="mt-4 rounded-xl bg-white px-6 py-3 font-semibold text-slate-700 shadow hover:bg-slate-50"
+          >
+            📊 ประวัติคะแนน
+          </button>
+        </div>
       </section>
     </main>
   );

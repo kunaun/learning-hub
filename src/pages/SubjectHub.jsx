@@ -30,7 +30,12 @@ export default function SubjectHub() {
           <section className="lesson-list">
             <div className="section-title">📖 เนื้อหา ป.5</div>
             {content.lessons.map((lesson, i) => (
-              <article className="lesson-row" key={lesson.title}>
+              <article
+                className="lesson-row"
+                key={lesson.title}
+                style={{ cursor: 'pointer' }}
+                onClick={() => navigate(`/grade/${gradeId}/subject/${subjectId}/learn/${i}`)}
+              >
                 <span>{i + 1}</span>
                 <div><strong>{lesson.title}</strong><small>{lesson.summary}</small></div>
               </article>
@@ -38,7 +43,7 @@ export default function SubjectHub() {
           </section>
 
           <div className="module-grid">
-            <button className="module-card learn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <button className="module-card learn" onClick={() => navigate(`/grade/${gradeId}/subject/${subjectId}/learn/0`)}>
               <span>📖</span><strong>LEARN</strong><small>อ่านบทเรียนและทบทวน</small>
             </button>
             <button className="module-card quiz" onClick={() => navigate(`/grade/${gradeId}/subject/${subjectId}/quiz`)}>

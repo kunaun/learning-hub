@@ -47,6 +47,25 @@ export default function FastTutor() {
             </button>
           ))}
         </div>
+
+        <div className="mb-6 mt-14 text-center">
+          <h2 className="text-3xl font-bold">🎯 เตรียมสอบเข้า ม.1</h2>
+          <p className="mt-2 text-slate-600">แนวข้อสอบระดับ ป.6 วิชาละ 20 ข้อ</p>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {subjects.map((subject) => (
+            <button
+              key={`prep-${subject.id}`}
+              onClick={() => navigate(`/prep-m1/${subject.id}`)}
+              className="rounded-2xl border-2 border-amber-300 bg-white p-6 text-left shadow transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div className="text-3xl">{subject.icon}</div>
+              <h3 className="mt-3 text-xl font-bold">{subject.name}</h3>
+              <p className="mt-1 text-slate-500">20 ข้อ →</p>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
