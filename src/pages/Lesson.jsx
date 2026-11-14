@@ -12,16 +12,38 @@ import sentenceStructure from "../data/sentence-structure";
 import tense from "../data/tense";
 import pronouns from "../data/pronouns";
 
+// -----------------------------
+// English
+// -----------------------------
+import unit7 from "../data/english/Unit7";
+import unit8 from "../data/english/Unit8";
+import unit9 from "../data/english/Unit9";
+import unit10 from "../data/english/Unit10";
+import unit11 from "../data/english/Unit11";
+
+
 import livingthings from "../data/science/livingthings";
 import substances from "../data/science/substancesAndChange";
 import forceEnergy from "../data/science/forceAndEnergy";
 import earthSpace from "../data/science/earthAndSpace";
 
-import dialects from "../data/thai/dialects";
-import foreignLoanwords from "../data/thai/foreignLoanwords";
-import languageSkills from "../data/thai/languageSkills";
-import partsOfSpeech from "../data/thai/partsOfSpeech";
-import phoneticsAndSpelling from "../data/thai/phoneticsAndSpelling";
+
+// -----------------------------
+// Thai
+// -----------------------------
+import thaiLessons from "../data/thaiLessons";
+import dictionary from "../data/thai/dictionary";
+import literaryTastes from "../data/thai/literaryTastes";
+import interjections from "../data/thai/interjections";
+import kapYani11 from "../data/thai/kapYani11";
+import essay from "../data/thai/essay";
+import diary from "../data/thai/diary";
+import analyticalOpinion from "../data/thai/analyticalOpinion";
+import receivingMessageAnalysis from "../data/thai/receivingMessageAnalysis";
+import plotDiagram from "../data/thai/plotDiagram";
+import imaginativeWriting from "../data/thai/imaginativeWriting";
+
+
 
 import history from "../data/social/history";
 import civicsAndCulture from "../data/social/civicsAndCulture";
@@ -30,6 +52,12 @@ import economics from "../data/social/economics";
 import geography from "../data/social/geography";
 
 import MascotFeedback from "../components/MascotFeedback";
+
+import changesScience from "../data/science/changesScience";
+import soundEnergy from "../data/science/soundEnergy";
+
+import mathLessons from "../data/mathLessons";
+import length from "../data/math/length";
 
 
 /* --------------------------------------------------
@@ -44,27 +72,57 @@ const lessonData = {
   prepositions,
   conjunctions,
   articles,
-
+  nouns, verbs, adjectives, adverbs, prepositions, conjunctions, articles,
+  unit7,
+  unit8,
+  unit9,
+  unit10,
+  unit11,
+  // English
+  nouns,
+  verbs,
+  adjectives,
+  adverbs,
+  prepositions,
+  conjunctions,
+  articles,
   "sentence-structure": sentenceStructure,
   tense,
   pronouns,
 
+  // Science
   "living-things": livingthings,
   substances,
   "force-energy": forceEnergy,
   "earth-space": earthSpace,
-
-  dialects,
-  foreignLoanwords,
-  languageSkills,
-  partsOfSpeech,
-  phoneticsAndSpelling,
-
+  ...scienceLessons,
+  "dialects": dialects,
+  "foreignLoanwords": foreignLoanwords,
+  "languageSkills": languageSkills,
+  "partsOfSpeech": partsOfSpeech,
+  royalTerms,
+  dictionary,
+  literaryTastes,
+  interjections,
+  kapYani11,
+  essay,
+  diary,
+  analyticalOpinion,
+  receivingMessageAnalysis,
+  plotDiagram,
+  imaginativeWriting,
+  "phoneticsAndSpelling": phoneticsAndSpelling,
+  // Social
+  ...socialLessons,
   history,
   civicsAndCulture,
   religionAndEthics,
   economics,
   geography,
+
+  // Math
+  ...mathLessons,
+  length,
 };
 
 
@@ -73,35 +131,78 @@ const lessonData = {
 -------------------------------------------------- */
 
 const lessonTitles = {
-  nouns: "Nouns",
+  nouns: "Nouns", verbs: "Verbs", adjectives: "Adjectives", adverbs: "Adverbs",
   verbs: "Verbs",
   adjectives: "Adjectives",
   adverbs: "Adverbs",
   prepositions: "Prepositions",
   conjunctions: "Conjunctions",
   articles: "Articles",
-
+  prepositions: "Prepositions", conjunctions: "Conjunctions", articles: "Articles",
+  verbs: "Verbs",
+  adjectives: "Adjectives",
+  adverbs: "Adverbs",
+  prepositions: "Prepositions",
+  conjunctions: "Conjunctions",
+  articles: "Articles",
   "sentence-structure": "Sentence Structure",
   tense: "Tense",
   pronouns: "Pronouns",
 
+  // Science
   "living-things": "Living Things & Environment",
   substances: "Substances & Change",
   "force-energy": "Force & Energy",
   "earth-space": "Earth & Space",
-
+  "dialects": "Living Things & Environment",
   dialects: "Thai Dialects",
-  foreignLoanwords: "Foreign Loanwords",
-  languageSkills: "Language Skills",
-  partsOfSpeech: "Parts of Speech",
-  phoneticsAndSpelling: "Phonetics and Spelling",
-
+  "foreignLoanwords": "Foreign Loanwords",
+  "languageSkills": "Language Skills",
+  "partsOfSpeech": "Parts of Speech",
+  royalTerms: "คำราชาศัพท์",
+  dictionary: "พจนานุกรม",
+  literaryTastes: "รสวรรณคดี",
+  interjections: "คำอุทาน",
+  kapYani11: "กาพย์ยานี ๑๑",
+  essay: "เรียงความ",
+  diary: "การเขียนบันทึก",
+  analyticalOpinion:
+    "การพูดและเขียนแสดงความคิดเห็นเชิงวิเคราะห์",
+  receivingMessageAnalysis:
+    "การวิเคราะห์ในการรับสาร",
+  plotDiagram: "แผนภาพโครงเรื่อง",
+  imaginativeWriting:
+    "การเขียนเชิงจินตนาการ",
+  "phoneticsAndSpelling": "Phonetics and Spelling",
+  // Social
   history: "History",
   civicsAndCulture: "Civics and Culture",
   religionAndEthics: "Religion and Ethics",
   economics: "Economics",
   geography: "Geography",
+
+  // Math
+  length: "Length",
 };
+
+
+/* --------------------------------------------------
+   รายการ Lesson ของภาษาไทย
+-------------------------------------------------- */
+
+const thaiLessonIds = new Set([
+  "royalTerms",
+  "dictionary",
+  "literaryTastes",
+  "interjections",
+  "kapYani11",
+  "essay",
+  "diary",
+  "analyticalOpinion",
+  "receivingMessageAnalysis",
+  "plotDiagram",
+  "imaginativeWriting",
+]);
 
 
 /* --------------------------------------------------
@@ -138,7 +239,7 @@ export default function Lesson() {
     : lesson?.questions || [];
 
   const title =
-    lessonTitles[lessonId] || "Quiz";
+  const title = lessonTitles[lessonId] || "English Quiz";
 
 
   /* -----------------------------
@@ -164,6 +265,15 @@ export default function Lesson() {
     useState(false);
 
 
+  /* --------------------------------------------------
+     Path สำหรับปุ่มกลับ
+  -------------------------------------------------- */
+
+  const backPath = thaiLessonIds.has(lessonId)
+    ? "/thai"
+    : "/english";
+
+
   /* -----------------------------
      ไม่พบข้อสอบ
   ----------------------------- */
@@ -176,11 +286,14 @@ export default function Lesson() {
           ไม่พบแบบทดสอบ
         </h1>
 
-        <div className="mt-6 flex justify-center gap-4">
+        <Link
+          to={backPath}
+        >
+          ← กลับ
+        </Link>
 
           <Link
             to="/"
-            className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white"
           >
             🏠 Home
           </Link>
@@ -240,8 +353,11 @@ export default function Lesson() {
 
   const next = () => {
 
+    if (current === questions.length - 1) setFinished(true);
     if (isLastQuestion) {
+      setFinished(true);
 
+    else {
       setFinished(true);
 
       return;
@@ -255,6 +371,7 @@ export default function Lesson() {
 
   /* --------------------------------------------------
      เริ่มใหม่
+     สุ่มข้อสอบใหม่ทุกครั้ง
   -------------------------------------------------- */
 
   const restart = () => {
@@ -287,21 +404,24 @@ export default function Lesson() {
       );
 
     return (
-      <div className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6">
+    return <div className="min-h-screen bg-slate-100 px-6 py-12">
 
         <div className="mx-auto max-w-3xl">
 
           <div className="rounded-3xl bg-white p-5 shadow-lg sm:p-8">
 
-            <div className="text-center">
-
+        <div className="text-6xl">🎉</div>
+            🎉
               <div className="text-sm font-semibold text-purple-600">
                 {title}
               </div>
 
-              <h1 className="mt-2 text-3xl font-extrabold">
+        <h1 className="mt-4 text-3xl font-bold">{title}</h1>
+            {title}
+          </h1>
+
+          <p className="mt-3 text-slate-600">
                 ทำแบบทดสอบเสร็จแล้ว!
-              </h1>
 
             </div>
 
@@ -325,19 +445,22 @@ export default function Lesson() {
 
             <div className="mt-5 rounded-2xl bg-slate-100 p-5 text-center">
 
-              <p className="text-sm font-semibold text-slate-500">
-                คะแนนของคุณ
+          <p className="text-sm text-slate-500">คะแนนของคุณ</p>
+              คะแนนของคุณ
+            </p>
+
+          <p className="mt-2 text-5xl font-bold text-blue-600">{score}/{questions.length}</p>
               </p>
 
-              <p className="mt-1 text-5xl font-extrabold text-blue-600">
-                {score}/{questions.length}
-              </p>
-
+          <p className="mt-2 text-slate-600">{Math.round(score / questions.length * 100)}%</p>
+            <p className="mt-2 text-slate-600">
+              {Math.round(
+              %
               <p className="mt-1 text-slate-600">
                 {percentage}%
               </p>
 
-            </div>
+        </div>
 
 
             {/* ปุ่ม */}
@@ -346,21 +469,29 @@ export default function Lesson() {
 
               <button
                 onClick={restart}
-                className="rounded-2xl bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700"
+          <button onClick={restart} className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700">
               >
-                🔄 ทำอีกครั้ง
-              </button>
+            🔄 ทำอีกครั้ง
+          </button>
+
 
               <Link
-                to="/"
-                className="rounded-2xl bg-slate-200 px-6 py-3 text-center font-bold text-slate-700 transition hover:bg-slate-300"
+          <Link to="/english" className="rounded-xl bg-slate-200 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-300">
               >
-                🏠 กลับ Home
-              </Link>
+            📚 กลับไป English
+          </Link>
 
-            </div>
 
-          </div>
+            <Link
+              to="/"
+              className="rounded-xl px-6 py-3"
+            >
+              🏠 Home
+            </Link>
+
+        </div>
+
+      </div>
 
         </div>
 
@@ -369,26 +500,34 @@ export default function Lesson() {
   }
 
 
+  const correct =
+  const correct = selected === question.answer;
+  /* --------------------------------------------------
+     หน้า Quiz
+  -------------------------------------------------- */
+
+
   /* --------------------------------------------------
      หน้า Quiz
   -------------------------------------------------- */
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-6 sm:px-6 sm:py-8">
+  return <div className="min-h-screen bg-slate-100 px-6 py-8">
 
       <div className="mx-auto max-w-3xl">
 
-
+        <Link
         {/* Navigation */}
-
-        <div className="mb-4 flex items-center justify-between">
-
+          to={backPath}
+      <Link to="/english" className="text-sm font-semibold text-slate-600 hover:text-blue-600">
+        >
+        ← กลับไป English
           <Link
             to="/"
             className="text-sm font-semibold text-slate-600 hover:text-blue-600"
           >
             ← Home
-          </Link>
+      </Link>    
 
           <span className="text-sm font-bold text-slate-500">
             {score} คะแนน
@@ -396,7 +535,9 @@ export default function Lesson() {
 
         </div>
 
-
+        <Link to="/">
+          🏠 Home
+        </Link>
         {/* Main Card */}
 
         <div className="rounded-3xl bg-white p-5 shadow-lg sm:p-8">
@@ -408,20 +549,18 @@ export default function Lesson() {
 
             <div>
 
-              <p className="text-sm font-bold text-blue-600">
+            <p className="text-sm font-semibold text-blue-600">{title}</p>
                 {title}
               </p>
 
-              <h1 className="mt-1 text-xl font-extrabold">
                 ข้อที่ {current + 1} จาก {questions.length}
               </h1>
 
             </div>
 
-            {streak >= 2 && (
-              <div className="rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-600">
+          <span className="text-sm font-semibold text-slate-500">{score} คะแนน</span>
                 🔥 {streak}
-              </div>
+        </div>
             )}
 
           </div>
@@ -432,7 +571,7 @@ export default function Lesson() {
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200">
 
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500"
+          <div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} />
               style={{
                 width: `${progress}%`,
               }}
@@ -443,7 +582,7 @@ export default function Lesson() {
 
           {/* Question */}
 
-          <h2 className="mt-7 text-xl font-extrabold leading-relaxed text-slate-800">
+        <h2 className="mt-8 text-xl font-bold leading-relaxed">{question.question}</h2>
             {question.question}
           </h2>
 
@@ -460,12 +599,23 @@ export default function Lesson() {
               const isAnswer =
                 choice === question.answer;
 
-              let className =
-                "w-full rounded-2xl border-2 border-slate-200 bg-white p-4 text-left font-semibold transition";
+            let cls = "w-full rounded-xl border-2 border-slate-200 bg-white p-4 text-left font-medium transition hover:border-blue-400 hover:bg-blue-50";
 
-              if (selected === null) {
 
-                className +=
+              if (
+                selected !== null &&
+                isAnswer
+              ) {
+
+                cls =
+            if (selected !== null && isAnswer) cls = "w-full rounded-xl border-2 border-green-500 bg-green-50 p-4 text-left font-medium";
+
+              } else if (
+                isSelected
+              ) {
+
+                cls =
+            else if (selected !== null && isSelected) cls = "w-full rounded-xl border-2 border-red-500 bg-red-50 p-4 text-left font-medium";
                   " hover:border-blue-400 hover:bg-blue-50";
 
               } else if (isAnswer) {
@@ -492,7 +642,6 @@ export default function Lesson() {
                     chooseAnswer(choice)
                   }
                   disabled={selected !== null}
-                  className={className}
                 >
                   <div className="flex items-center justify-between">
 
@@ -518,17 +667,41 @@ export default function Lesson() {
                   </div>
                 </button>
               );
+
             })}
 
           </div>
 
 
           {/* -----------------------------------------
-              Mascot Feedback
           ----------------------------------------- */}
 
           {selected !== null && (
+            <MascotFeedback
+              correct={correct}
+            />
+          )}
 
+
+          {/* Explanation */}
+
+          {selected !== null && (
+
+            <div
+              className={`mt-6 rounded-xl p-4 ${
+                correct
+                  ? "bg-green-50 text-green-800"
+                  : "bg-red-50 text-red-800"
+              }`}
+            >
+
+              <p className="font-bold">
+                {correct
+                  ? "✅ ถูกต้อง!"
+                  : "❌ ยังไม่ถูก"}
+              </p>
+
+          <p className="mt-2 text-sm leading-relaxed">{question.explanation}</p>
             <MascotFeedback
               correct={correct}
               streak={streak}
@@ -536,14 +709,12 @@ export default function Lesson() {
               score={score}
               total={questions.length}
               explanation={
-                question.explanation ||
                 "ลองอ่านคำอธิบายอีกครั้งนะ"
-              }
             />
-
+        </div>}
           )}
 
-
+          )}
           {/* -----------------------------------------
               Next Button
           ----------------------------------------- */}
@@ -552,14 +723,22 @@ export default function Lesson() {
 
             <button
               onClick={next}
-              className={`mt-5 w-full rounded-2xl py-3.5 text-lg font-extrabold text-white shadow-sm transition ${
+        {selected !== null && <button onClick={next} className="mt-6 w-full rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700">
                 correct
                   ? "bg-green-600 hover:bg-green-700"
                   : "bg-red-500 hover:bg-red-600"
               }`}
             >
 
+          {/* Next */}
               {isLastQuestion
+          {selected !== null && (
+
+            <button
+              onClick={next}
+              className="mt-6 w-full rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700"
+            >
+              {current === questions.length - 1
                 ? "ดูผลคะแนน 🎉"
                 : "ข้อถัดไป →"}
 

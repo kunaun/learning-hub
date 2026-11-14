@@ -4,12 +4,16 @@ import livingthings from "../data/science/livingthings";
 import substances from "../data/science/substancesAndChange";
 import forceEnergy from "../data/science/forceAndEnergy";
 import earthSpace from "../data/science/earthAndSpace";
+import changesScience from "../data/science/changesScience";
+import soundEnergy from "../data/science/soundEnergy";
 
 const scienceData = {
   "living-things": livingthings,
   substances,
   "force-energy": forceEnergy,
   "earth-space": earthSpace,
+  "changes": changesScience,
+  "sound-energy": soundEnergy,
 };
 
 export default function ScienceSummary() {

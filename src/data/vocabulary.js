@@ -1,16 +1,16 @@
 const vocabulary = [
-  { word: "graph", thai: "เส้นกราฟ", pos: "Noun (N.)", definition: "a diagram showing the relation between variables." },
-  { word: "information", thai: "ข้อมูล", pos: "Noun (N.)", definition: "facts provided about something or someone." },
-  { word: "chart", thai: "แผนภูมิ", pos: "Noun (N.)", definition: "information in the form of a table, graph, or diagram." },
-  { word: "solidification", thai: "การทำให้แข็งตัว", pos: "Noun (N.)", definition: "the act or process of becoming a hard" },
-  { word: "deposition", thai: "การทับถม", pos: "Noun (N.)", definition: "the action of deposing someone." },
-  { word: "sublimation", thai: "การระเหิด", pos: "Noun (N.)", definition: "transition of substance from solid to the gas state." },
-  { word: "stability", thai: "ความมั่นคง", pos: "Noun (N.)", definition: "when something is strong or balanced." },
-  { word: "borrower", thai: "ผู้ขอยืม", pos: "Noun (N.)", definition: "someone who takes something from another and returns it." },
-  { word: "inflation", thai: "เงินเฟ้อ", pos: "Noun (N.)", definition: "the rate of increase in prices over time." },
-  { word: "technology", thai: "เทคโนโลยี", pos: "Noun (N.)", definition: "the application of science, especially to industrial or commercial objectives." },
-  { word: "machine", thai: "เครื่องจักรกล", pos: "Noun (N.)", definition: "a device consisting of fixed and moving parts that modifies." },
-  { word: "television", thai: "โทรทัศน์", pos: "Noun (N.)", definition: "a piece of electrical equipment which you can watch programs with pictures and sounds." },
+  { word: "mixed operation", thai: "การแก้โจทย์แบบผสมผสาน", pos: "Noun (N.)", definition: "arithmetic operations use more than two operations." },
+  { word: "match", thai: "จับคู่", pos: "Verb (V.)", definition: "correspond in some essential respect." },
+  { word: "equation", thai: "สมการ", pos: "Noun (N.)", definition: "two mathematical expressions are equal." },
+  { word: "force", thai: "บังคับ", pos: "Noun (N.)", definition: "the push or pull on an object" },
+  { word: "magnitude", thai: "ขนาด", pos: "Noun (N.)", definition: "the great size or extent of something." },
+  { word: "length", thai: "ความยาว", pos: "Noun (N.)", definition: "measurement or extent of something from end to end" },
+  { word: "estate", thai: "ทรัพย์สินที่ดิน", pos: "Noun (N.)", definition: "an area of land that can be developed." },
+  { word: "union", thai: "การรวมตัวกัน", pos: "Noun (N.)", definition: "association formed by a group of workers to protect their rights." },
+  { word: "solidarity", thai: "ความสามัคคี", pos: "Noun (N.)", definition: "unity of purpose, interest, or sympathy." },
+  { word: "volume", thai: "ระดับเสียง", pos: "Noun (N.)", definition: "the magnitude of sound (usually in a specified direction)" },
+  { word: "air conditioner", thai: "เครื่องปรับอากาศ", pos: "Noun (N.)", definition: "an apparatus for controlling, especially lowering, the temperature and humidity of an enclosed space." },
+  { word: "light", thai: "แสงสว่าง", pos: "Noun (N.)", definition: "the natural agent that stimulates sight and makes things visible." }
 ];
 
 export default vocabulary;

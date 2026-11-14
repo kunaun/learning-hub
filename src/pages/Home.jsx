@@ -62,8 +62,17 @@ export default function Home() {
         <div className="section-title">🎓 GRADE LEVEL</div>
 
         
-        <button key="quick-test" onClick={() => navigate('/quick-test')}>
-          🧪 Quick Test
+            onClick={() => subject.available && navigate(subject.path) }
+            disabled={!subject.available}
+            className={`w-full rounded-xl py-3 font-semibold transition ${
+              subject.available
+                ? "bg-blue-600 text-white hover:bg-blue-700"
+                : "cursor-not-allowed bg-slate-300 text-slate-600"
+            }`}
+            {subject.available ? "Start Learning" : "Coming Soon"}
+          <span style={{ display: 'block', fontSize: 12, fontWeight: 500, opacity: .9 }}>
+            Quick practice by subject
+          </span>
         </button>
 
         <div className="grade-group-grid">
@@ -86,6 +95,16 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <div className="mt-10 text-center">
+  <button
+    onClick={() => navigate("/fast-tutor")}
+    className="rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-10 py-4 text-xl font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+  >
+    ⚡ Fast Tutor
+  <p className="mt-2 text-slate-500">
+    ทดสอบความรู้แบบรวดเร็ว 5 วิชา
+  </p>
+    </main>
       </section>
     </main>
   );

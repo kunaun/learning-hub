@@ -52,6 +52,10 @@ export default function MascotFeedback({
   return (
     <div
       className={`mt-5 overflow-hidden rounded-3xl border-2 ${borderColor} ${cardBg} shadow-sm`}
+        correct
+          ? "border-green-200 bg-green-50"
+          : "border-pink-200 bg-pink-50"
+      }`}
     >
       {/* หัวข้อ */}
       <div className="px-5 pt-4 text-center">
@@ -123,13 +127,20 @@ export default function MascotFeedback({
               ? "animate-bounce"
               : "animate-pulse"
           }`}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+            event.currentTarget.nextElementSibling.style.display = "block";
+          }}
         />
+        <div className="hidden text-7xl" aria-hidden="true">
+          {correct ? "🥳" : "😭"}
       </div>
 
       {/* คำอธิบาย */}
       <div className="mx-4 mb-4 rounded-2xl bg-white/85 px-4 py-3 shadow-sm">
         <p className={`font-bold ${titleColor}`}>
           📖 คำอธิบาย
+        }`}
         </p>
 
         <p className="mt-1 text-sm leading-relaxed text-slate-700">

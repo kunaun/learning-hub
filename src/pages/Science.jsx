@@ -2,6 +2,18 @@ import { useNavigate } from "react-router-dom";
 
 const scienceLessons = [
   {
+    id: "changes",
+    icon: "🔄",
+    title: "Changes Science",
+    description: "การเปลี่ยนแปลง",
+  },  
+  {
+    id: "sound-energy",
+    icon: "🎵",
+    title: "Sound & Energy",
+    description: "เสียงและพลังงาน",
+  },
+  {
     id: "living-things",
     icon: "🌱",
     title: "Living Things & Environment",
@@ -24,7 +36,8 @@ const scienceLessons = [
     icon: "🌍",
     title: "Earth & Space",
     description: "โลกและอวกาศ",
-  },
+  }
+
 ];
 
 export default function Science() {
