@@ -26,6 +26,8 @@ import livingthings from "../data/science/livingthings";
 import substances from "../data/science/substancesAndChange";
 import forceEnergy from "../data/science/forceAndEnergy";
 import earthSpace from "../data/science/earthAndSpace";
+import waterWeather from "../data/science/waterWeather";
+import starsSky from "../data/science/starsSky";
 
 
 // -----------------------------
@@ -50,6 +52,7 @@ import civicsAndCulture from "../data/social/civicsAndCulture";
 import religionAndEthics from "../data/social/religionAndEthics";
 import economics from "../data/social/economics";
 import geography from "../data/social/geography";
+import buddhismAyutthaya from "../data/social/buddhismAyutthaya";
 
 import MascotFeedback from "../components/MascotFeedback";
 
@@ -88,6 +91,8 @@ const lessonData = {
   substances,
   "force-energy": forceEnergy,
   "earth-space": earthSpace,
+  "water-weather": waterWeather,
+  "stars-sky": starsSky,
   ...scienceLessons,
   "changes": changesScience,
   "sound-energy": soundEnergy,
@@ -112,6 +117,7 @@ const lessonData = {
   religionAndEthics,
   economics,
   geography,
+  "buddhism-ayutthaya": buddhismAyutthaya,
 
   // Math
   ...mathLessons,
@@ -141,6 +147,8 @@ const lessonTitles = {
   substances: "Substances & Change",
   "force-energy": "Force & Energy",
   "earth-space": "Earth & Space",
+  "water-weather": "แหล่งน้ำและลมฟ้าอากาศ",
+  "stars-sky": "ดาวบนท้องฟ้า",
   changes: "Changes Science",
   "sound-energy": "Sound & Energy",
 
@@ -166,6 +174,7 @@ const lessonTitles = {
   religionAndEthics: "Religion and Ethics",
   economics: "Economics",
   geography: "Geography",
+  "buddhism-ayutthaya": "พระพุทธศาสนาและอาณาจักรอยุธยา",
 
   // Math
   length: "Length",
@@ -250,7 +259,11 @@ export default function Lesson() {
 
   const backPath = thaiLessonIds.has(lessonId)
     ? "/thai"
-    : "/english";
+    : ["buddhism-ayutthaya", "history", "civicsAndCulture", "religionAndEthics", "economics", "geography"].includes(lessonId)
+      ? "/social"
+      : ["water-weather", "stars-sky", "earth-space", "living-things", "substances", "force-energy", "changes", "sound-energy"].includes(lessonId)
+        ? "/science"
+        : "/english";
 
 
   /* -----------------------------
