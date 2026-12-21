@@ -6,12 +6,16 @@ import forceEnergy from "../data/science/forceAndEnergy";
 import earthSpace from "../data/science/earthAndSpace";
 import changesScience from "../data/science/changesScience";
 import soundEnergy from "../data/science/soundEnergy";
+import waterWeather from "../data/science/waterWeather";
+import starsSky from "../data/science/starsSky";
 
 const scienceData = {
   "living-things": livingthings,
   substances,
   "force-energy": forceEnergy,
   "earth-space": earthSpace,
+  "water-weather": waterWeather,
+  "stars-sky": starsSky,
   "changes": changesScience,
   "sound-energy": soundEnergy,
 };
