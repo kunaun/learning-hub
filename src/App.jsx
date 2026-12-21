@@ -14,6 +14,7 @@ import ThaiSummary from "./pages/ThaiSummary";
 import Math from "./pages/Math";
 import MathSummary from "./pages/MathSummary";
 import EnglishSummary from "./pages/EnglishSummary";
+import SocialSummary from "./pages/SocialSummary";
 
 
 export default function App() {
@@ -67,6 +68,7 @@ export default function App() {
 
 
         <Route path="/social" element={<Social />} />
+        <Route path="/social/:lessonId/summary" element={<SocialSummary />} />
         <Route
           path="/social/:lessonId"
           element={<Lesson />}
