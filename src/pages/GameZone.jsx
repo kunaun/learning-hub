@@ -40,13 +40,15 @@ export default function GameZone() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const initialSubject = params.get('subject') || 'social';
+  const initialLesson = params.get('lesson') === null ? null : Number(params.get('lesson'));
   const name = getStudentName() || 'ผู้เล่น';
 
   const [screen, setScreen] = useState('home');
   const [subjectId, setSubjectId] = useState(initialSubject);
   const [player, setPlayer] = useState(characters.find((c) => c.id === initialSubject) || characters[0]);
   const [questionSet, setQuestionSet] = useState('basic');
-  const [questionsForBattle, setQuestionsForBattle] = useState(() => shuffle(getP5Questions(initialSubject)));
+  const [lessonIndex, setLessonIndex] = useState(initialLesson);
+  const [questionsForBattle, setQuestionsForBattle] = useState(() => shuffle(getP5Questions(initialSubject, initialLesson)));
   const [round, setRound] = useState(0);
   const [timeLeft, setTimeLeft] = useState(15);
   const [playerHp, setPlayerHp] = useState(3);
@@ -70,7 +72,7 @@ export default function GameZone() {
   }, [screen, timeLeft, answered]);
 
   const startBattle = () => {
-    setQuestionsForBattle(shuffle(getP5Questions(subjectId)));
+    setQuestionsForBattle(shuffle(getP5Questions(subjectId, lessonIndex)));
     setRound(0);
     setPlayerHp(3);
     setOpponentHp(3);
@@ -110,6 +112,7 @@ export default function GameZone() {
   const selectCharacter = (character) => {
     setPlayer(character);
     setSubjectId(character.id);
+    setLessonIndex(null);
     setScreen('home');
   };
 
@@ -142,7 +145,7 @@ export default function GameZone() {
           <h2>เลือกวิชา</h2>
           <div className="choice-row">
             {subjects.map((subject) => (
-              <button className={`choice-chip ${subjectId === subject.id ? 'active' : ''}`} key={subject.id} onClick={() => { setSubjectId(subject.id); setPlayer(characters.find(c => c.id === subject.id) || player); }}>
+              <button className={`choice-chip ${subjectId === subject.id ? 'active' : ''}`} key={subject.id} onClick={() => { setSubjectId(subject.id); setLessonIndex(null); setPlayer(characters.find(c => c.id === subject.id) || player); }}>
                 {subject.icon} {subject.name}
               </button>
             ))}

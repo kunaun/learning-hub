@@ -1,3 +1,5 @@
+import { getMidLessons } from './p5mid';
+
 export const p5Content = {
   thai: {
     title: "ภาษาไทย",
@@ -169,15 +171,43 @@ export const p5Content = {
   },
 };
 
+// บทเรียนใหม่ (midterm) อยู่ก่อนบทเรียนเดิม
 export function getP5Subject(subjectId) {
-  return p5Content[subjectId];
+  const base = p5Content[subjectId];
+  if (!base) return base;
+  const mid = getMidLessons(subjectId);
+  const midQuestions = mid.flatMap((lesson) => lesson.questions);
+  return {
+    ...base,
+    lessons: [
+      ...mid.map(({ title, summary, questions }) => ({ title, summary, questionCount: questions.length })),
+      ...base.lessons,
+    ],
+    questions: [...midQuestions, ...base.questions],
+  };
 }
 
-export function getP5Questions(subjectId) {
-  return (p5Content[subjectId]?.questions || []).map(([q, options, answer], i) => ({
-    id: `${subjectId}-p5-${i + 1}`,
+function toQuestions(prefix, list) {
+  return list.map(([q, options, answer], i) => ({
+    id: `${prefix}-${i + 1}`,
     q,
     options,
     answer,
   }));
+}
+
+// สลับตำแหน่งตัวเลือก เพื่อไม่ให้คำตอบถูกกระจุกอยู่ตำแหน่งเดิม
+function shuffleOptions(question) {
+  const order = question.options.map((_, i) => i).sort(() => Math.random() - 0.5);
+  return { ...question, options: order.map((i) => question.options[i]), answer: order.indexOf(question.answer) };
+}
+
+// ระบุ lessonIndex เพื่อดึงเฉพาะคำถามของบทเรียนใหม่ (10 ข้อ); ไม่ระบุ = รวมทุกคำถามของวิชา
+export function getP5Questions(subjectId, lessonIndex = null) {
+  const mid = getMidLessons(subjectId);
+  if (lessonIndex !== null && lessonIndex !== undefined && mid[lessonIndex]) {
+    return toQuestions(`${subjectId}-p5-l${lessonIndex}`, mid[lessonIndex].questions).map(shuffleOptions);
+  }
+  const midCount = mid.reduce((n, lesson) => n + lesson.questions.length, 0);
+  return toQuestions(`${subjectId}-p5`, getP5Subject(subjectId)?.questions || []).map((q, i) => (i < midCount ? shuffleOptions(q) : q));
 }

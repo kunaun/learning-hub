@@ -1,11 +1,19 @@
 import { useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getGrade, getSubject } from '../data/learningHubStructure';
 import { getP5Questions, getP5Subject } from '../data/p5Content';
 import { getStudentName } from './Home';
 
 function shuffle(list) {
   return [...list].sort(() => Math.random() - 0.5);
+}
+
+const MIXED_QUIZ_SIZE = 10;
+
+// quiz ของบทเรียนใช้ครบทั้ง 10 ข้อ ส่วน quiz รวมวิชาสุ่มมา 10 ข้อ
+function buildQuiz(subjectId, lessonIndex) {
+  const all = shuffle(getP5Questions(subjectId, lessonIndex));
+  return lessonIndex === null ? all.slice(0, MIXED_QUIZ_SIZE) : all;
 }
 
 const messages = {
@@ -15,13 +23,16 @@ const messages = {
 
 export default function Quiz() {
   const { gradeId, subjectId } = useParams();
+  const [searchParams] = useSearchParams();
+  const lessonParam = searchParams.get('lesson');
+  const lessonIndex = lessonParam === null ? null : Number(lessonParam);
   const navigate = useNavigate();
   const grade = getGrade(gradeId);
   const subject = getSubject(subjectId);
   const content = gradeId === 'p5' ? getP5Subject(subjectId) : null;
   const name = getStudentName();
 
-  const [questions, setQuestions] = useState(() => shuffle(getP5Questions(subjectId)));
+  const [questions, setQuestions] = useState(() => buildQuiz(subjectId, lessonIndex));
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -54,7 +65,7 @@ export default function Quiz() {
   };
 
   const retry = () => {
-    setQuestions(shuffle(getP5Questions(subjectId)));
+    setQuestions(buildQuiz(subjectId, lessonIndex));
     setIndex(0);
     setScore(0);
     setSelected(null);

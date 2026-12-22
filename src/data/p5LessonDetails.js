@@ -1,4 +1,6 @@
 // เนื้อหาบทเรียน ป.5 — ลำดับบทต้องตรงกับ lessons ใน p5Content.js
+import { getMidLessons } from './p5mid';
+
 const s = (heading, body, examples = []) => ({ heading, body, examples });
 
 const p5LessonDetails = {
@@ -199,8 +201,10 @@ const p5LessonDetails = {
   ],
 };
 
+// บทเรียนใหม่ (midterm) อยู่ก่อนบทเรียนเดิม — ต้องเรียงตรงกับ getP5Subject
 export function getLessonDetail(subjectId, index) {
-  return p5LessonDetails[subjectId]?.[Number(index)] || null;
+  const details = [...getMidLessons(subjectId).map((lesson) => lesson.detail), ...(p5LessonDetails[subjectId] || [])];
+  return details[Number(index)] || null;
 }
 
 export default p5LessonDetails;

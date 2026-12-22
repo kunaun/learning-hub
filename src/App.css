@@ -120,3 +120,7 @@
 .big-score { font-size: 58px; font-weight: 900; margin: 12px 0; }
 .xp-box { margin: 18px auto; padding: 12px; border-radius: 14px; background: #fff5c7; font-weight: 700; max-width: 360px; }
 .game-welcome { color: #cbd5e1; text-align: center; margin-top: -8px; }
+
+.lesson-row{flex-wrap:wrap}
+.lesson-actions{display:flex;gap:8px;margin-left:auto}
+.lesson-actions button{border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;background:#fff3c4}
